@@ -25,4 +25,19 @@ SELECT * FROM morceaux ORDER BY nb_ecoutes DESC LIMIT 5;
 SELECT * FROM morceaux ORDER BY duree_en_secondes LIMIT 3;
 SELECT * FROM morceaux ORDER BY genre;
 SELECT * FROM morceaux ORDER BY titre;
-SELECT * FROM morceaux ORDER BY date_ajout desc LIMIT 10;
+SELECT * FROM morceaux ORDER BY datte_ajout desc LIMIT 10;
+
+-- niveau 4 : 
+SELECT COUNT(*) AS total FROM morceaux ;
+SELECT ROUND(AVG(duree_en_secondes),2) AS duree_moyenne_en_sec FROM morceaux;
+SELECT ROUND(AVG(duree_en_secondes)/60,2) AS duree_moyenne_en_min FROM morceaux;
+SELECT MAX(duree_en_secondes) AS duree_max , MIN(duree_en_secondes) AS duree_min FROM morceaux;
+SELECT SUM(nb_ecoutes) AS total_ecoutes FROM morceaux;
+SELECT SUM(duree_en_secondes)/60 AS duree_total FROM morceaux;
+SELECT COUNT(*) FROM morceaux WHERE playlist_id = 5;
+-- niveau 5 :
+SELECT genre ,COUNT(*) AS nb_morceaux FROM morceaux GROUP BY genre;
+SELECT artiste,SUM(nb_ecoutes) AS nb_ecoutes FROM morceaux GROUP BY artiste ORDER BY nb_ecoutes DESC ;
+SELECT genre,COUNT(*) AS nb_genre_morceaux FROM morceaux GROUP BY genre HAVING COUNT(*) >= 3;
+SELECT playlist_id, COUNT(*) as nb_morceaux FROM morceaux GROUP BY playlist_id; 
+SELECT playlist_id, COUNT(*) as nb_morceaux FROM morceaux GROUP BY playlist_id HAVING nb_morceaux >= 5;
