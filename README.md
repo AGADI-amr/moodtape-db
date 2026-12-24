@@ -71,7 +71,7 @@ Une playlist peut contenir plusieurs morceaux, tandis qu'un morceau appartient o
 
 **Cardinalité : 1:N (One-to-Many)**
 
-![Diagramme ERD principal](docs/erd.png)
+![Diagramme ERD principal](docs/moodtape-db.png)
 
 ### Table `playlists`
 
@@ -130,7 +130,7 @@ Elle contiendrait notamment :
 
 Les deux clés étrangères formeraient une clé primaire composite afin d'éviter les associations en double.
 
-![Diagramme ERD alternatif](docs/erd-alternative.png)
+![Diagramme ERD alternatif](docs/moodtape-manytomany.png)
 
 Cette approche permettrait de réutiliser un même morceau dans plusieurs playlists sans dupliquer ses informations musicales.
 
